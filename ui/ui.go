@@ -12,12 +12,11 @@ import (
 	"github.com/atotto/clipboard"
 )
 
-var modelStyle = lipgloss.NewStyle().
-	Align(lipgloss.Center).
+var ModelStyle = lipgloss.NewStyle().
 	BorderStyle(lipgloss.NormalBorder()).
 	BorderForeground(lipgloss.Color("69"))
 
-var docStyle = lipgloss.NewStyle().Margin(1, 2)
+var DocStyle = lipgloss.NewStyle().Margin(1, 2)
 
 type Model struct {
 	funcMap map[string]func(writer io.Writer)
@@ -47,7 +46,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 		}
 	case tea.WindowSizeMsg:
-		h, v := docStyle.GetFrameSize()
+		h, v := DocStyle.GetFrameSize()
 		m.choices.SetSize(msg.Width-h, msg.Height-v)
 	}
 	var cmd tea.Cmd
@@ -58,8 +57,8 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 func (m Model) View() tea.View {
 	var s strings.Builder
 
-	chocesBox := modelStyle.Render(m.choices.View())
-	outputBox := modelStyle.Render(m.output)
+	chocesBox := ModelStyle.Render(m.choices.View())
+	outputBox := ModelStyle.Render(m.output)
 	s.WriteString(lipgloss.JoinHorizontal(lipgloss.Top, chocesBox, outputBox))
 
 	v := tea.NewView(s.String())
