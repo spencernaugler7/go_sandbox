@@ -9,6 +9,7 @@ import (
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"github.com/atotto/clipboard"
 )
 
 var modelStyle = lipgloss.NewStyle().
@@ -56,7 +57,11 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 func (m Model) View() tea.View {
 	var s strings.Builder
 
-	s.WriteString(lipgloss.JoinHorizontal(lipgloss.Top, modelStyle.Render(m.choices.View()), modelStyle.Render(m.output)))
+	chocesBox := modelStyle.Render(m.choices.View())
+	outputBox := modelStyle.Render(m.output)
+	clipboard.WriteAll(m.output)
+	s.WriteString(lipgloss.JoinHorizontal(lipgloss.Top, chocesBox, outputBox))
+
 	v := tea.NewView(s.String())
 	v.AltScreen = true
 	return v

@@ -15,6 +15,7 @@ import (
 	"example/hello/fragments"
 	"example/hello/lotest"
 	"example/hello/multipleinterfaces"
+	"example/hello/templatelayouts"
 	"example/hello/ui"
 )
 
@@ -30,6 +31,7 @@ func main() {
 	defaulttypevalues.Register(registrar)
 	ecstest.Register(registrar)
 	cgo.Register(registrar)
+	templatelayouts.Register(registrar)
 
 	p := ui.New(&registrar)
 	if _, err := p.Run(); err != nil {

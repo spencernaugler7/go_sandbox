@@ -1,0 +1,9 @@
+{{block "sayingsList" .}}
+    {{range $index, $saying := .sayings}}
+    <article id="{{$saying.ID}}">
+        <header>Original: {{$saying.Original}}</header>
+        Translation: {{$saying.Translation}}
+        <footer>Language: {{$saying.Language.Name}}</footer>
+    </article>
+    {{end}}
+{{end}}
