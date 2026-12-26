@@ -43,6 +43,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				functoRun := m.funcMap[choice]
 				functoRun(&writer)
 				m.output = writer.Output
+				clipboard.WriteAll(m.output)
 			}
 		}
 	case tea.WindowSizeMsg:
@@ -59,7 +60,6 @@ func (m Model) View() tea.View {
 
 	chocesBox := modelStyle.Render(m.choices.View())
 	outputBox := modelStyle.Render(m.output)
-	clipboard.WriteAll(m.output)
 	s.WriteString(lipgloss.JoinHorizontal(lipgloss.Top, chocesBox, outputBox))
 
 	v := tea.NewView(s.String())
